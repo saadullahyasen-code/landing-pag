@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ascent Network | Designed by Muhammad Saad</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           [ASCENT NETWORK] CORE VARIABLES & ANIMATION CURVES
+           ========================================================================== */
+        :root {
+            --anim-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+            --anim-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --anim-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --anim-duration: 0.5s;
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
+            --radius-box: 28px;
+            --radius-modal: 45px;
+            --glass-blur: blur(40px) saturate(220%);
+        }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] HYBRID THEMES (VIBRANT BODY + GLASS NAV) 
+           ========================================================================== */
+           
+        [data-theme="midnight-neon"], :root {
+            --bg-base: #0a0a16; 
+            --bg-mesh-1: #3a0088; --bg-mesh-2: #00e5ff; --bg-mesh-3: #ff007a;
+            --vibrant-panel: #13132b; 
+            --vibrant-border: #2a2a4a;
+            --vibrant-shadow: 0 20px 40px rgba(0, 229, 255, 0.15);
+            --vibrant-hover-shadow: 0 25px 50px rgba(255, 0, 122, 0.3);
+            --glass-bg: rgba(10, 10, 22, 0.35);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff; 
+            --text-muted: #8b8bb4; 
+            --accent: #00e5ff;
+            --gradient-primary: linear-gradient(135deg, #00e5ff, #ff007a);
+            --danger-zone: #ff0844;
+        }
+
+        [data-theme="aurora-burst"] {
+            --bg-base: #f0f4f8; 
+            --bg-mesh-1: #ff9a9e; --bg-mesh-2: #fecfef; --bg-mesh-3: #a1c4fd;
+            --vibrant-panel: #ffffff; 
+            --vibrant-border: #e2e8f0;
+            --vibrant-shadow: 0 15px 35px rgba(161, 196, 253, 0.4);
+            --vibrant-hover-shadow: 0 20px 45px rgba(255, 154, 158, 0.5);
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #1a1a2e; 
+            --text-muted: #64748b; 
+            --accent: #ff007a;
+            --gradient-primary: linear-gradient(135deg, #ff9a9e, #a1c4fd);
+            --danger-zone: #ef4444;
+        }
+
+        [data-theme="candy-pop"] {
+            --bg-base: #ffe6f0; 
+            --bg-mesh-1: #ffeb3b; --bg-mesh-2: #00bcd4; --bg-mesh-3: #ff4081;
+            --vibrant-panel: #fff2f7; 
+            --vibrant-border: #ff80ab;
+            --vibrant-shadow: 0 15px 0px rgba(255, 64, 129, 0.2);
+            --vibrant-hover-shadow: 0 25px 0px rgba(0, 188, 212, 0.3);
+            --glass-bg: rgba(255, 230, 240, 0.4);
+            --glass-border: rgba(255, 128, 171, 0.3);
+            --text-main: #3e2723; 
+            --text-muted: #8d6e63; 
+            --accent: #ff4081;
+            --gradient-primary: linear-gradient(135deg, #ffeb3b, #ff4081);
+            --danger-zone: #f43f5e;
+        }
+
+        [data-theme="pure-ivory"] {
+            --bg-base: #f8f9fa; 
+            --bg-mesh-1: #e2e8f0; --bg-mesh-2: #cbd5e1; --bg-mesh-3: #f1f5f9;
+            --vibrant-panel: #ffffff; 
+            --vibrant-border: #e2e8f0;
+            --vibrant-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --vibrant-hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(248, 249, 250, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a; 
+            --text-muted: #64748b; 
+            --accent: #3b82f6;
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #2563eb);
+            --danger-zone: #dc2626;
+        }
+
+        [data-theme="obsidian-black"] {
+            --bg-base: #09090b; 
+            --bg-mesh-1: #18181b; --bg-mesh-2: #27272a; --bg-mesh-3: #111113;
+            --vibrant-panel: #121214; 
+            --vibrant-border: #27272a;
+            --vibrant-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            --vibrant-hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            --glass-bg: rgba(9, 9, 11, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --accent: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #333333, #111111);
+            --danger-zone: #b91c1c;
+        }
+
+        [data-theme="ocean-slate"] {
+            --bg-base: #0b1121; 
+            --bg-mesh-1: #1e293b; --bg-mesh-2: #0f172a; --bg-mesh-3: #1e3a8a;
+            --vibrant-panel: #151e32; 
+            --vibrant-border: #1e293b;
+            --vibrant-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            --vibrant-hover-shadow: 0 20px 45px rgba(14, 165, 233, 0.2);
+            --glass-bg: rgba(11, 17, 33, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --accent: #38bdf8;
+            --gradient-primary: linear-gradient(135deg, #0ea5e9, #2563eb);
+            --danger-zone: #e11d48;
+        }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] CSS RESET & GLOBAL TYPOGRAPHY
+           ========================================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Outfit', sans-serif; background-color: var(--bg-base); color: var(--text-main);
+            overflow-x: hidden; min-height: 100vh;
+            transition: background-color var(--anim-duration) var(--anim-smooth), color var(--anim-duration) var(--anim-smooth);
+        }
+        body.modal-open { overflow: hidden; }
+
+        #app-wrapper {
+            width: 100%; min-height: 100vh;
+            transition: transform var(--anim-duration) var(--anim-smooth), filter var(--anim-duration) var(--anim-smooth), opacity var(--anim-duration) var(--anim-smooth);
+            transform-origin: center top;
+        }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] VIBRANT SOLID BACKGROUND & COLORFUL PARTICLES
+           ========================================================================== */
+        .ambient-bg {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -3; overflow: hidden; pointer-events: none;
+            background: var(--bg-base); transition: background 1s ease;
+        }
+        .color-blob {
+            position: absolute; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; opacity: 0.8; mix-blend-mode: multiply;
+            animation: blobFloat 15s infinite alternate ease-in-out; transition: background 1s ease;
+        }
+        [data-theme="midnight-neon"] .color-blob, 
+        [data-theme="obsidian-black"] .color-blob, 
+        [data-theme="ocean-slate"] .color-blob { mix-blend-mode: screen; opacity: 0.4; }
+        
+        .blob-1 { width: 50vw; height: 50vw; background: var(--bg-mesh-1); top: -10%; left: -10%; }
+        .blob-2 { width: 60vw; height: 60vw; background: var(--bg-mesh-2); bottom: -20%; right: -10%; animation-delay: -3s; animation-direction: alternate-reverse; }
+        .blob-3 { width: 45vw; height: 45vw; background: var(--bg-mesh-3); top: 30%; left: 30%; animation-delay: -7s; }
+        
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            50% { transform: translate(10vw, 5vh) rotate(180deg) scale(1.1); border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            100% { transform: translate(-5vw, -10vh) rotate(360deg) scale(0.9); border-radius: 50% 50% 30% 70% / 60% 40% 40% 60%; }
+        }
+
+        #ambient-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; opacity: 0.6; }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] UI UTILITIES (SOLID CARDS + PURE GLASS)
+           ========================================================================== */
+        
+        .vibrant-panel {
+            background: var(--vibrant-panel);
+            border: 2px solid var(--vibrant-border);
+            box-shadow: var(--vibrant-shadow);
+            border-radius: var(--radius-box);
+            transition: all var(--anim-duration) var(--anim-spring);
+            position: relative;
+            overflow: hidden;
+        }
+        .vibrant-panel::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-25deg); transition: 0.5s; pointer-events: none; z-index: 5;
+        }
+        .vibrant-panel:hover::after { animation: searchShine 1.5s cubic-bezier(0.25, 1, 0.5, 1); }
+
+        .pure-glass {
+            background: var(--glass-bg) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            -webkit-backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15), inset 0 2px 10px rgba(255,255,255,0.05) !important;
+            border-radius: var(--radius-box);
+            transition: all var(--anim-duration) var(--anim-smooth);
+        }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] SPLASH SCREEN
+           ========================================================================== */
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--bg-base); z-index: 99999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            animation: splashOut 1.2s var(--anim-bounce) forwards; animation-delay: 3.8s;
+        }
+        .splash-icon-wrapper {
+            width: 120px; height: 120px; display: flex; justify-content: center; align-items: center;
+            background: var(--gradient-primary); border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: scale(0); animation: popIn 1s var(--anim-spring) forwards;
+        }
+        .splash-logo-svg path, .splash-logo-svg rect, .splash-logo-svg line {
+            stroke: var(--bg-base);
+        }
+        .splash-logo-svg .draw-path {
+            stroke-dasharray: 400; stroke-dashoffset: 400;
+            animation: drawLine 1.5s var(--anim-bounce) forwards; animation-delay: 0.5s;
+        }
+        .splash-text {
+            color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 900;
+            letter-spacing: 18px; text-transform: uppercase; margin-top: 35px; margin-left: 5px;
+            opacity: 0; transform: scale(0.8) translateY(30px);
+            animation: textRoar 1.8s var(--anim-bounce) forwards; animation-delay: 1.2s;
+        }
+        .splash-dev-name {
+            position: absolute; bottom: 40px; color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.8rem; letter-spacing: 5px; font-weight: 800;
+            opacity: 0; animation: fadeIn 1s ease forwards; animation-delay: 2.5s;
+        }
+        @keyframes popIn { to { transform: scale(1); } }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+        @keyframes textRoar { 
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); letter-spacing: 18px; } 
+            100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: 5px; } 
+        }
+        @keyframes splashOut { 
+            0% { opacity: 1; transform: scale(1); } 
+            100% { opacity: 0; transform: scale(1.3); visibility: hidden; } 
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes searchShine { 0% { left: -100%; } 100% { left: 100%; } }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] COMPACT AUTO-HIDE HEADER (PURE GLASS)
+           ========================================================================== */
+        .header-wrapper {
+            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 30px); max-width: 800px; z-index: 1000;
+            border-radius: 50px; padding: 12px 20px; display: flex; flex-direction: column; opacity: 1;
+            transition: transform 0.4s var(--anim-smooth), width 0.4s var(--anim-smooth), padding 0.4s var(--anim-smooth);
+        }
+        .header-wrapper.nav-hidden { transform: translate(-50%, -150%); }
+        .header-wrapper.compact-mode { width: fit-content; max-width: 250px; padding: 12px 30px; }
+        .header-wrapper.compact-mode .header-brand { position: relative; left: 0; transform: none; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative; }
+        
+        .hamburger-btn {
+            display: flex; flex-direction: column; gap: 6px; padding: 5px; background: transparent; border: none; cursor: pointer; z-index: 1005;
+            width: 38px; height: 38px; align-items: center; justify-content: center;
+        }
+        .hamburger-line { width: 26px; height: 3px; background: var(--text-main); border-radius: 50px; transition: all 0.4s var(--anim-spring); transform-origin: center; }
+        .hamburger-line.short { width: 16px; align-self: flex-start; margin-left: 5px; background: var(--accent); }
+        .hamburger-btn.active .hamburger-line:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .hamburger-btn.active .hamburger-line:nth-child(2) { opacity: 0; transform: scale(0); }
+        .hamburger-btn.active .hamburger-line:nth-child(3) { transform: translateY(-9px) rotate(-45deg); width: 26px; margin-left: 0; background: var(--text-main); }
+
+        .header-brand { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.3s var(--anim-smooth); }
+        .header-logo-ui { width: 30px; height: 30px; transition: transform 0.3s var(--anim-spring); }
+        .header-logo-ui path, .header-logo-ui line, .header-logo-ui rect { stroke: var(--accent); }
+        .header-brand:active .header-logo-ui { transform: scale(0.85); }
+        .header-title { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.5px; color: var(--text-main); }
+        
+        .header-actions { display: flex; align-items: center; z-index: 10; transition: opacity 0.3s var(--anim-smooth); }
+        .header-action-btn {
+            display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); border: none;
+            border-radius: 50px; width: 42px; height: 42px; cursor: pointer; transition: all 0.3s var(--anim-spring); box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .header-action-btn:active { transform: scale(0.85); box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .header-action-btn svg { width: 20px; height: 20px; fill: #ffffff; }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] FLOATING PURE GLASS SIDE MENU
+           ========================================================================== */
+        .side-menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.65); z-index: 10001; opacity: 0; pointer-events: none;
+            transition: opacity 0.5s var(--anim-smooth); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        .side-menu-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .side-menu {
+            position: fixed; top: 15px; left: -100%; width: 310px; height: calc(100vh - 30px);
+            border-radius: 0 45px 45px 0 !important; z-index: 10002;
+            transition: left 0.6s var(--anim-spring); padding: 50px 25px; display: flex; flex-direction: column; gap: 22px;
+            box-shadow: 25px 0 60px rgba(0,0,0,0.4) !important; overflow-y: auto;
+        }
+        .side-menu.active { left: 0; }
+        
+        .menu-accordion-header {
+            font-size: 1.35rem; font-weight: 900; color: var(--text-main); cursor: pointer; transition: all 0.3s var(--anim-smooth);
+            display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid transparent;
+        }
+        [data-theme="obsidian-black"] .menu-accordion-header, [data-theme="midnight-neon"] .menu-accordion-header { background: rgba(255,255,255,0.03); }
+        [data-theme="pure-ivory"] .menu-accordion-header { background: rgba(0,0,0,0.03); }
+        
+        .menu-accordion-header:hover, .menu-accordion-header.active { background: var(--gradient-primary); color: #ffffff; border-color: transparent; transform: translateX(8px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .menu-accordion-icon { width: 20px; height: 20px; fill: currentColor; transition: transform 0.5s var(--anim-spring); }
+        .menu-accordion-header.open .menu-accordion-icon { transform: rotate(180deg); }
+        
+        .menu-sub-list { max-height: 0; overflow: hidden; opacity: 0; transition: all 0.5s var(--anim-smooth); display: flex; flex-direction: column; gap: 12px; padding-left: 22px; border-left: 3px solid rgba(150,150,150,0.2); margin-left: 12px; }
+        .menu-sub-list.open { max-height: 450px; opacity: 1; margin-top: 12px; margin-bottom: 18px; }
+        
+        .menu-sub-item { font-size: 1.1rem; font-weight: 700; color: var(--text-main); opacity: 0.8; cursor: pointer; transition: all 0.3s var(--anim-smooth); position: relative; padding: 10px 0 10px 22px; border-radius: 18px; }
+        .menu-sub-item:hover, .menu-sub-item.active { color: var(--accent); background: rgba(150,150,150,0.1); opacity: 1; transform: translateX(8px); font-weight: 900; }
+        .menu-sub-item.active::before { content: ''; position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent); }
+
+        .side-menu-item { font-size: 1.35rem; font-weight: 900; color: var(--text-main); cursor: pointer; transition: all 0.3s var(--anim-smooth); display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 22px; background: rgba(150,150,150,0.05); border: 1px solid transparent; }
+        .side-menu-item.active, .side-menu-item:hover { background: var(--gradient-primary); color: #ffffff; border-color: transparent; transform: translateX(8px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .side-menu-item:hover svg { fill: #ffffff; }
+
+        .side-menu-footer { margin-top: auto; padding-top: 30px; text-align: center; border-top: 2px dashed rgba(150,150,150,0.2); }
+        .side-menu-footer p { font-size: 0.85rem; color: var(--text-muted); font-family: 'JetBrains Mono'; margin-bottom: 5px; font-weight: 800; }
+        .side-menu-footer span { font-size: 1.1rem; font-weight: 900; color: var(--text-main); }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] MAIN CONTENT & SOLID COLORFUL CARDS
+           ========================================================================== */
+        main { padding: 120px 20px calc(130px + var(--safe-bottom)) 20px; max-width: 850px; margin: 0 auto; opacity: 1; }
+        
+        .hero-section { text-align: center; margin: 20px 0 60px 0; }
+        .hero-logo-box { width: 90px; height: 90px; margin: 0 auto 25px auto; border-radius: 32px; display: flex; justify-content: center; align-items: center; animation: floatUI 6s infinite alternate ease-in-out; background: var(--gradient-primary); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        .hero-logo-box svg path, .hero-logo-box svg line, .hero-logo-box svg rect { stroke: #ffffff; stroke-width: 6; }
+        .hero-title { font-size: 3.5rem; font-weight: 900; letter-spacing: -1.5px; margin: 0; line-height: 1.1; color: var(--text-main); }
+        .hero-sub { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 800; letter-spacing: 3px; margin-top: 15px; }
+        
+        @keyframes floatUI { from { transform: translateY(0px); } to { transform: translateY(-15px); } }
+
+        .section-title { font-size: 1.8rem; font-weight: 900; margin-bottom: 25px; letter-spacing: -0.5px; display: flex; justify-content: space-between; align-items: center; }
+        .section-title span { font-size: 0.95rem; font-weight: 800; color: var(--bg-base); background: var(--text-main); padding: 5px 12px; border-radius: 20px; cursor: pointer; letter-spacing: 0; }
+        
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; perspective: 1000px; }
+        
+        .card { 
+            padding: 28px 18px; text-align: center; cursor: pointer; position: relative; overflow: hidden; 
+            display: flex; flex-direction: column; align-items: center; gap: 16px; transform-style: preserve-3d; 
+            transition: transform 0.2s var(--anim-spring), border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease; 
+            opacity: 0; transform: translateY(30px) scale(0.9) translateZ(-50px);
+        }
+        .card.card-enter { opacity: 1; transform: translateY(0) scale(1) translateZ(0); }
+        .card-ripple-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; }
+        
+        .card-icon-wrapper {
+            width: 60px; height: 60px; border-radius: 20px; display: flex; justify-content: center; align-items: center;
+            background: rgba(150,150,150,0.08); transform: translateZ(35px); transition: all 0.4s var(--anim-spring); z-index: 1;
+        }
+        .card-icon { width: 32px; height: 32px; transition: transform 0.4s var(--anim-spring); }
+        
+        .card-title { font-size: 1.15rem; font-weight: 900; transform: translateZ(20px); z-index: 1; letter-spacing: -0.2px; color: var(--text-main); }
+        
+        .card:hover { border-color: var(--accent); box-shadow: var(--vibrant-hover-shadow); transform: translateY(-5px); }
+        .card:hover .card-icon-wrapper { background: var(--gradient-primary); transform: translateZ(50px) scale(1.1); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .card:hover .card-icon { fill: #ffffff; transform: scale(1.2); }
+        
+        .list-group { margin-bottom: 35px; }
+        .list-item { padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--vibrant-border); cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease; }
+        .list-item:hover { background: var(--text-main); padding-left: 35px; border-radius: 15px; border-bottom-color: transparent; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .list-item:hover .list-item-title, .list-item:hover .list-item-sub, .list-item:hover .list-arrow { color: var(--bg-base); }
+        .list-item:last-child { border-bottom: none; }
+        .list-item-title { font-size: 1.2rem; font-weight: 900; z-index: 1; transition: color 0.3s ease; }
+        .list-item-sub { font-size: 0.95rem; color: var(--text-muted); display: block; margin-top: 6px; z-index: 1; font-weight: 600; transition: color 0.3s ease; }
+        .list-arrow { color: var(--accent); font-weight: 900; font-size: 1.8rem; z-index: 1; transition: color 0.3s ease; }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] THEMES SECTION
+           ========================================================================== */
+        .theme-slider-wrapper {
+            width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; padding: 10px 5px 30px 5px; margin-bottom: 20px;
+        }
+        
+        .adv-theme-card {
+            border-radius: var(--radius-box); padding: 22px; cursor: pointer; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; border: 3px solid transparent; transition: all 0.4s var(--anim-spring);
+        }
+        .adv-theme-card.active { border-color: var(--accent); box-shadow: var(--vibrant-hover-shadow); transform: scale(1.02); }
+        
+        .theme-preview-box { width: 100%; height: 140px; border-radius: 22px; border: none; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); z-index: 1; transition: transform 0.5s var(--anim-spring); }
+        .adv-theme-card:hover .theme-preview-box { transform: scale(1.05) rotate(2deg); }
+        
+        .theme-info-box h3 { margin: 0 0 6px 0; font-size: 1.4rem; font-weight: 900; z-index: 1; position: relative; letter-spacing: -0.5px; }
+        .theme-info-box p { margin: 0; font-size: 1rem; color: var(--text-muted); z-index: 1; position: relative; font-weight: 600; }
+
+        .preview-midnight { background: #0a0a16; border: 4px solid #13132b; position: relative; overflow: hidden; }
+        .preview-midnight::before { content:''; position:absolute; width:150%; height:150%; top:-25%; left:-25%; background: linear-gradient(135deg, #00e5ff, #ff007a); mix-blend-mode: color-dodge; animation: spinRing 5s linear infinite; opacity: 0.5;}
+        
+        .preview-aurora { background: #f0f4f8; border: 4px solid #ffffff; position: relative; overflow: hidden;}
+        .preview-aurora::before { content:''; position:absolute; width:100%; height:100%; background: linear-gradient(135deg, #ff9a9e, #a1c4fd); filter: blur(10px); animation: gradientPan 3s ease infinite alternate; }
+
+        .preview-candy { background: #ffe6f0; border: 4px solid #fff2f7; position: relative; overflow: hidden; display:flex; gap:5px; padding:10px; flex-wrap:wrap;}
+        .preview-candy::before { content:''; width:40px; height:40px; background:#ffeb3b; border-radius:10px; }
+        .preview-candy::after { content:''; width:40px; height:40px; background:#00bcd4; border-radius:50%; }
+        .preview-candy-extra { width:100%; height:30px; background:#ff4081; border-radius:10px; margin-top:10px; }
+
+        .preview-ivory { background: #f8f9fa; border: 4px solid #ffffff; position: relative; overflow: hidden;}
+        .preview-ivory::before { content:''; position:absolute; width:100%; height:100%; background: linear-gradient(135deg, #e2e8f0, #f1f5f9); filter: blur(10px); animation: gradientPan 4s ease infinite alternate; }
+
+        .preview-obsidian { background: #09090b; border: 4px solid #121214; position: relative; overflow: hidden; }
+        .preview-obsidian::before { content:''; position:absolute; width:150%; height:150%; top:-25%; left:-25%; background: linear-gradient(135deg, #27272a, #111113); mix-blend-mode: screen; animation: spinRing 8s linear infinite; opacity: 0.3;}
+        
+        .preview-ocean { background: #0b1121; border: 4px solid #151e32; position: relative; overflow: hidden;}
+        .preview-ocean::before { content:''; position:absolute; width:100%; height:100%; background: linear-gradient(135deg, #1e293b, #1e3a8a); filter: blur(15px); animation: gradientPan 5s ease infinite alternate; }
+
+        @keyframes gradientPan { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+        .toggle { width: 60px; height: 34px; background: var(--vibrant-border); border-radius: 30px; position: relative; transition: background 0.4s var(--anim-smooth); z-index: 1; }
+        .toggle-knob { width: 26px; height: 26px; background: var(--bg-base); border-radius: 50%; position: absolute; top: 4px; left: 4px; transition: transform 0.4s var(--anim-spring); box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+        .toggle.active { background: var(--gradient-primary); } 
+        .toggle.active .toggle-knob { transform: translateX(26px); background: #ffffff; }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] BOTTOM NAV (PURE GLASS UPGRADE)
+           ========================================================================== */
+        .bottom-nav-wrapper {
+            position: fixed; bottom: calc(25px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+            width: calc(100% - 40px); max-width: 440px; z-index: 1000; border-radius: 50px; padding: 12px 22px;
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .b-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-main); opacity: 0.6; text-decoration: none; position: relative; width: 65px; height: 58px; border-radius: 28px; transition: all 0.3s var(--anim-spring); z-index: 2; }
+        .b-nav-icon { width: 28px; height: 28px; fill: currentColor; transition: all 0.5s var(--anim-spring); }
+        .b-nav-label { font-size: 0.75rem; font-weight: 800; opacity: 0; transition: opacity 0.3s ease; position: absolute; bottom: 5px; color: var(--text-main); }
+        
+        .b-nav-item.active { opacity: 1; transform: translateY(-5px); background: rgba(150,150,150,0.15); border: 1px solid rgba(150,150,150,0.2); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .b-nav-item.active .b-nav-icon { transform: translateY(-10px) scale(1.1); fill: var(--accent); }
+        .b-nav-item.active .b-nav-label { opacity: 1; }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] REVOLUTIONARY MODALS & BOTTOM SHEETS
+           ========================================================================== */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 10001; opacity: 0; pointer-events: none; transition: opacity 0.5s var(--anim-smooth); display: flex; justify-content: center; align-items: center; }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+        .auth-card { width: 90%; max-width: 420px; padding: 40px 30px; border-radius: var(--radius-modal); display: flex; flex-direction: column; transform: scale(0.8) translateY(50px); opacity: 0; transition: all 0.6s var(--anim-spring); }
+        .modal-overlay.active .auth-card { transform: scale(1) translateY(0); opacity: 1; }
+
+        .auth-header-icon { width: 90px; height: 90px; margin: 0 auto 25px auto; border-radius: 30px; background: var(--gradient-primary); display: flex; justify-content: center; align-items: center; box-shadow: 0 15px 30px rgba(0,0,0,0.2); animation: floatUI 4s infinite alternate ease-in-out; position: relative; overflow: hidden; }
+        .auth-header-icon svg { width: 45px; height: 45px; fill: #ffffff; z-index: 2;}
+        
+        .auth-btn-group { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+        .auth-provider-btn { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; padding: 22px; border-radius: 35px; border: 2px solid var(--vibrant-border); background: transparent; color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: all 0.3s var(--anim-spring); position: relative; overflow: hidden; }
+        .auth-provider-btn:hover { background: var(--text-main); color: var(--bg-base); border-color: var(--text-main); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .auth-provider-btn:active { transform: scale(0.95); }
+        .auth-provider-btn svg { width: 28px; height: 28px; fill: currentColor; }
+        
+        .loader-spinner { width: 26px; height: 26px; border: 3px solid var(--vibrant-border); border-top-color: var(--accent); border-radius: 50%; animation: spinLoader 0.8s linear infinite; display: none; }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+        .bottom-sheet { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; max-height: 85vh; border-top: 1px solid var(--glass-border); border-radius: var(--radius-modal) var(--radius-modal) 0 0; padding: 35px 30px; display: flex; flex-direction: column; transform: translateY(100%); transition: transform 0.6s var(--anim-spring); box-shadow: 0 -30px 60px rgba(0,0,0,0.6); overflow-y: auto; padding-bottom: calc(35px + var(--safe-bottom)); }
+        .modal-overlay.active .bottom-sheet { transform: translateY(0); }
+        .sheet-handle { width: 55px; height: 6px; background: rgba(150,150,150,0.4); border-radius: 50px; margin: 0 auto 35px auto; cursor: pointer; flex-shrink: 0; }
+        .sheet-icon { width: 75px; height: 75px; border-radius: 50%; display: flex; justify-content: center; align-items: center; background: var(--gradient-primary); flex-shrink: 0; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .sheet-icon svg { width: 38px; height: 38px; fill: #ffffff; }
+        .sheet-header { display: flex; align-items: center; gap: 22px; margin-bottom: 35px; flex-shrink: 0; }
+        .sheet-title { margin: 0 0 6px 0; font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; color: var(--text-main); }
+        .sheet-sub { color: var(--text-muted); font-family: 'JetBrains Mono'; font-size: 0.95rem; font-weight: 700; }
+        .sheet-btn { margin-top: auto; width: 100%; padding: 22px; border-radius: 35px; border: none; background: var(--gradient-primary); color: #ffffff; font-family: 'Outfit'; font-size: 1.25rem; font-weight: 900; cursor: pointer; transition: all 0.3s var(--anim-spring); flex-shrink: 0; box-shadow: 0 10px 25px rgba(0,0,0,0.2);}
+        .sheet-btn:active { transform: scale(0.95); }
+
+        .ai-modal-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8); width: 90%; max-width: 400px; padding: 50px 30px; border-radius: var(--radius-modal); display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; transition: all 0.6s var(--anim-spring); }
+        .modal-overlay.active .ai-modal-box { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        .ai-core-container { position: relative; width: 130px; height: 130px; margin-bottom: 40px; display: flex; justify-content: center; align-items: center; }
+        .ai-core { width: 55px; height: 55px; background: var(--gradient-primary); border-radius: 50%; box-shadow: 0 0 50px var(--accent); animation: pulseCore 2s infinite alternate var(--anim-smooth); z-index:2; }
+        .ai-ring { position: absolute; width: 100%; height: 100%; border: 4px dashed var(--accent); border-radius: 50%; animation: spinRing 12s linear infinite; }
+        .ai-ring-2 { position: absolute; width: 75%; height: 75%; border: 4px solid var(--text-main); border-radius: 50%; opacity: 0.2; animation: spinRing 6s linear infinite reverse; }
+        @keyframes pulseCore { 0% { transform: scale(0.9); box-shadow: 0 0 25px var(--accent); } 100% { transform: scale(1.2); box-shadow: 0 0 70px var(--accent); } }
+        @keyframes spinRing { 100% { transform: rotate(360deg); } }
+
+        .ripple-span { position: absolute; border-radius: 50%; transform: scale(0); animation: rippleAnim 0.7s linear forwards; background: var(--text-main); opacity: 0.15; pointer-events: none; z-index: 0; }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+        
+        .sparkle { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 999999; animation: sparkleAnim 0.6s ease-out forwards; }
+        @keyframes sparkleAnim { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
+
+        .bottom-search-bar { display: flex; align-items: center; background: var(--vibrant-panel); border: 2px solid var(--vibrant-border); border-radius: 35px; padding: 8px 25px; margin-top: 40px; margin-bottom: 20px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .bottom-search-bar:focus-within { border-color: var(--accent); box-shadow: 0 10px 25px rgba(0,0,0,0.1); transform: translateY(-3px); }
+        .search-page-input { width: 100%; background: transparent; border: none; outline: none; color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; padding: 16px 12px; z-index: 2; }
+        .search-page-input::placeholder { color: var(--text-muted); font-weight: 500;}
+        .bottom-search-bar svg { z-index: 2; fill: var(--accent); }
+        .bottom-search-bar::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-25deg); transition: 0.5s; pointer-events: none; z-index: 1; }
+        .bottom-search-bar:focus-within::after { animation: searchShine 2s infinite cubic-bezier(0.25, 1, 0.5, 1); }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] ADVANCED EDIT PROFILE SYSTEM (NEW - V5.8)
+           ========================================================================== */
+        .edit-input-group { margin-bottom: 25px; display: flex; flex-direction: column; gap: 8px; }
+        .edit-input-label { font-size: 0.9rem; font-family: 'JetBrains Mono'; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .edit-input { width: 100%; background: rgba(150,150,150,0.05); border: 2px solid var(--vibrant-border); color: var(--text-main); font-family: 'Outfit'; font-size: 1.2rem; font-weight: 700; padding: 18px 20px; border-radius: 20px; transition: all 0.3s ease; outline: none; }
+        .edit-input:focus { border-color: var(--accent); background: rgba(150,150,150,0.1); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        .edit-avatar-box { width: 100px; height: 100px; border-radius: 50%; background: var(--gradient-primary); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; font-weight: 900; color: #fff; margin: 0 auto 20px auto; position: relative; border: 4px solid var(--bg-base); box-shadow: 0 10px 25px rgba(0,0,0,0.2); cursor: pointer; }
+        .edit-avatar-box::after { content: '+'; position: absolute; bottom: 0; right: 0; width: 30px; height: 30px; background: var(--text-main); color: var(--bg-base); border-radius: 50%; font-size: 1.5rem; display: flex; justify-content: center; align-items: center; border: 3px solid var(--bg-base); }
+        
+        .advanced-select { width: 100%; background: rgba(150,150,150,0.05); border: 2px solid var(--vibrant-border); color: var(--text-main); font-family: 'Outfit'; font-size: 1.1rem; font-weight: 600; padding: 18px 20px; border-radius: 20px; appearance: none; outline: none; }
+        
+        .danger-zone-btn { width: 100%; padding: 20px; border-radius: 25px; background: transparent; border: 2px solid var(--danger-zone); color: var(--danger-zone); font-family: 'Outfit'; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.3s var(--anim-spring); display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px; }
+        .danger-zone-btn:hover { background: var(--danger-zone); color: #fff; box-shadow: 0 10px 25px rgba(255,0,0,0.3); transform: translateY(-2px); }
+        .danger-zone-btn:active { transform: scale(0.95); }
+
+        /* ==========================================================================
+           [ASCENT NETWORK] ULTRA PRO MAX V5 GOD-TIER UPGRADES
+           ========================================================================== */
+        
+        .ultra-cursor { position: fixed; top: 0; left: 0; width: 30px; height: 30px; border: 3px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 999999; transition: width 0.2s, height 0.2s, background 0.2s; box-shadow: 0 0 20px var(--accent); transform: translate(-50%, -50%); display: none; }
+        .ultra-cursor-dot { position: fixed; top: 0; left: 0; width: 8px; height: 8px; background: var(--text-main); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); display: none; }
+        @media (pointer: fine) { .ultra-cursor, .ultra-cursor-dot { display: block; } }
+
+        .scan-laser { position: absolute; top: -10%; left: 0; width: 100%; height: 4px; background: #ffffff; box-shadow: 0 0 25px 8px #ffffff; animation: scanMatrix 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; opacity: 0; pointer-events: none; z-index: 10; border-radius: 50%;}
+        @keyframes scanMatrix { 0% { top: -10%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+
+        .magnetic { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes appReveal { 0% { opacity: 0; transform: scale(0.95); filter: blur(20px); } 100% { opacity: 1; transform: scale(1); filter: blur(0px); } }
+        .app-reveal-sequence { animation: appReveal 1.2s var(--anim-spring) forwards; }
+        @keyframes blinkGod { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .animate-pop { animation: popClick 0.3s var(--anim-spring) forwards; }
+        @keyframes popClick { 50% { transform: scale(0.9); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-wrapper">
+        
+        <div class="ambient-bg"><div class="color-blob blob-1"></div><div class="color-blob blob-2"></div><div class="color-blob blob-3"></div></div>
+        <canvas id="ambient-canvas"></canvas>
+
+        <header class="header-wrapper pure-glass" id="main-header">
+            <div class="header-top">
+                <button class="hamburger-btn magnetic" id="header-hamburger" onclick="triggerHaptic(); toggleMenu()">
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line short"></div>
+                    <div class="hamburger-line"></div>
+                </button>
+                
+                <div class="header-brand" onclick="triggerHaptic(); triggerPop(this); loadPage('Discover', 'none')">
+                    <svg class="header-logo-ui" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="10" width="80" height="80" rx="22" fill="none" stroke-width="6" />
+                        <path d="M 50 25 L 25 70 L 40 70 L 50 50 L 60 70 L 75 70 Z" fill="none" stroke-width="6" stroke-linejoin="round" />
+                        <line x1="35" y1="55" x2="65" y2="55" stroke-width="6" stroke-linecap="round" />
+                    </svg>
+                    <div class="header-title">Ascent</div>
+                </div>
+                
+                <div class="header-actions" id="header-actions-box">
+                    <div class="header-action-btn magnetic" onclick="triggerHaptic(); triggerPop(this); openAIModal()">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 100 18 9 9 0 000-18zm0 16a7 7 0 110-14 7 7 0 010 14zm-1-6h2v-2h-2v2zm0-4h2V6h-2v2z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content"></main>
+
+        <nav class="bottom-nav-wrapper pure-glass">
+            <a href="#" class="b-nav-item magnetic active" data-page="Apps" onclick="triggerHaptic(); triggerPop(this); loadPage('Apps', 'bottom', event)">
+                <svg class="b-nav-icon" viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+                <span class="b-nav-label">Apps</span>
+            </a>
+            <a href="#" class="b-nav-item magnetic" data-page="Games" onclick="triggerHaptic(); triggerPop(this); loadPage('Games', 'bottom', event)">
+                <svg class="b-nav-icon" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 7 18.5 7 20 7.67 20 8.5 19.33 11 18.5 11z"/></svg>
+                <span class="b-nav-label">Games</span>
+            </a>
+            <a href="#" class="b-nav-item magnetic" data-page="Search" onclick="triggerHaptic(); triggerPop(this); loadPage('Search', 'bottom', event)">
+                <svg class="b-nav-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <span class="b-nav-label">Search</span>
+            </a>
+            <a href="#" class="b-nav-item magnetic" data-page="Profile" onclick="triggerHaptic(); triggerPop(this); loadPage('Profile', 'bottom', event)">
+                <svg class="b-nav-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span class="b-nav-label">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <div id="splash-screen" style="display: none;">
+        <div class="splash-icon-wrapper">
+            <svg viewBox="0 0 100 100" class="splash-logo-svg" style="width: 80%; height: 80%;">
+                <rect x="10" y="10" width="80" height="80" rx="22" fill="none" stroke-width="4" class="draw-path" />
+                <path d="M 50 25 L 25 70 L 40 70 L 50 50 L 60 70 L 75 70 Z" fill="none" stroke-width="4" stroke-linejoin="round" class="draw-path" style="animation-delay: 0.5s;" />
+                <line x1="35" y1="55" x2="65" y2="55" stroke-width="4" stroke-linecap="round" class="draw-path" style="animation-delay: 1s; stroke-dasharray: 40; stroke-dashoffset: 40;" />
+            </svg>
+        </div>
+        <div class="splash-text">Ascent Network</div>
+        <div class="splash-dev-name">CREATED BY MUHAMMAD SAAD</div>
+    </div>
+
+    <div class="side-menu-overlay" id="side-menu-overlay" onclick="toggleMenu()"></div>
+    <div class="side-menu pure-glass" id="side-menu">
+        
+        <div class="menu-accordion">
+            <div class="menu-accordion-header active" onclick="toggleAccordion('home-sub', this)">
+                Discover <svg class="menu-accordion-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+            <div class="menu-sub-list open" id="home-sub">
+                <div class="menu-sub-item active" data-page="Apps" onclick="triggerHaptic(); triggerPop(this); loadPage('Apps', 'menu', event); toggleMenu()">Apps</div>
+                <div class="menu-sub-item" data-page="Games" onclick="triggerHaptic(); triggerPop(this); loadPage('Games', 'menu', event); toggleMenu()">Games</div>
+            </div>
+        </div>
+
+        <div class="menu-accordion">
+            <div class="menu-accordion-header" onclick="toggleAccordion('cat-sub', this)">
+                Categories <svg class="menu-accordion-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+            <div class="menu-sub-list" id="cat-sub">
+                <div class="menu-sub-item" data-page="Categories" onclick="triggerHaptic(); triggerPop(this); loadPage('Categories', 'menu', event); toggleMenu()">All Categories</div>
+                <div class="menu-sub-item" data-page="Action" onclick="triggerHaptic(); triggerPop(this); loadPage('Action', 'menu', event); toggleMenu()">Action</div>
+                <div class="menu-sub-item" data-page="Strategy" onclick="triggerHaptic(); triggerPop(this); loadPage('Strategy', 'menu', event); toggleMenu()">Strategy</div>
+                <div class="menu-sub-item" data-page="RPG" onclick="triggerHaptic(); triggerPop(this); loadPage('RPG', 'menu', event); toggleMenu()">RPG</div>
+            </div>
+        </div>
+
+        <div class="side-menu-item" onclick="triggerHaptic(); triggerPop(this); toggleMenu();">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Favorites
+        </div>
+
+        <div class="side-menu-item" onclick="triggerHaptic(); triggerPop(this); toggleMenu();">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--accent)"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Downloads
+        </div>
+
+        <div class="side-menu-item" onclick="triggerHaptic(); triggerPop(this); toggleMenu();">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg> Notifications
+        </div>
+
+        <div class="side-menu-item" onclick="triggerHaptic(); triggerPop(this); toggleMenu(); openAIModal();">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 2a9 9 0 100 18 9 9 0 000-18zm0 16a7 7 0 110-14 7 7 0 010 14zm-1-6h2v-2h-2v2zm0-4h2V6h-2v2z"/></svg> Ascent AI
+        </div>
+
+        <div class="side-menu-item" style="background: var(--gradient-primary); color: #fff; border-color: transparent;" onclick="triggerHaptic(); triggerPop(this); toggleMenu();">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg> Ascent Premium
+        </div>
+
+        <div class="side-menu-item" data-page="About" onclick="triggerHaptic(); triggerPop(this); loadPage('About', 'menu', event); toggleMenu()">
+            About Network
+        </div>
+
+        <div class="side-menu-footer">
+            <p>LEAD ARCHITECT</p>
+            <span>MUHAMMAD SAAD</span>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="ai-modal" onclick="closeAIModal(event)">
+        <div class="ai-modal-box vibrant-panel" onclick="event.stopPropagation()">
+            <div class="ai-core-container"><div class="ai-ring"></div><div class="ai-ring-2"></div><div class="ai-core"></div></div>
+            <h2 style="font-size: 2.5rem; font-weight: 900; margin: 0 0 15px 0; letter-spacing: -1px;">Ascent AI</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin: 0 0 35px 0; font-weight: 600;">Quantum reasoning node is currently initializing.<br>Stay tuned for deployment.</p>
+            <button class="sheet-btn" style="padding: 20px; border-radius: 40px;" onclick="triggerHaptic(); triggerPop(this); closeAIModal()">ACKNOWLEDGE</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="edit-profile-modal" onclick="closeEditProfile(event)">
+        <div class="bottom-sheet pure-glass" style="height: 92vh; max-height: 92vh;" onclick="event.stopPropagation()">
+            <div class="sheet-handle" onclick="closeEditProfile()"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-shrink: 0;">
+                <h2 style="font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; margin: 0;">Configuration</h2>
+                <button onclick="saveProfile(this)" class="magnetic" style="background: var(--gradient-primary); color: #fff; border: none; padding: 10px 25px; border-radius: 20px; font-family: 'Outfit'; font-weight: 800; font-size: 1.1rem; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">SAVE</button>
+            </div>
+            
+            <div style="padding-bottom: 50px;">
+                <div class="edit-avatar-box magnetic" onclick="triggerHaptic(); playUIBlip();">MS</div>
+                
+                <div class="edit-input-group">
+                    <label class="edit-input-label">Identity Alias (Username)</label>
+                    <input type="text" class="edit-input" value="Muhammad Saad">
+                </div>
+                
+                <div class="edit-input-group">
+                    <label class="edit-input-label">Developer Protocol Tag</label>
+                    <input type="text" class="edit-input" value="LEAD ARCHITECT">
+                </div>
+
+                <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--accent); margin: 35px 0 15px 0; border-bottom: 2px dashed rgba(150,150,150,0.2); padding-bottom: 10px;">Node & API Settings</h3>
+                
+                <div class="edit-input-group">
+                    <label class="edit-input-label">Data Center Routing</label>
+                    <select class="advanced-select">
+                        <option>Asia-South (Optimum Latency)</option>
+                        <option>US-East (Core Server)</option>
+                        <option>EU-Central (Backup Node)</option>
+                    </select>
+                </div>
+
+                <div class="list-item" style="padding: 15px 0; border: none;" onclick="triggerHaptic(); playUIBlip();">
+                    <div style="z-index:1;"><div class="list-item-title">Generate Access Token</div><span class="list-item-sub">Create API keys for external plugins</span></div>
+                    <svg width="24" height="24" fill="var(--accent)"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4h2.35v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                </div>
+                
+                <div class="list-item" style="padding: 15px 0; border: none;" onclick="triggerHaptic(); playUIBlip();">
+                    <div style="z-index:1;"><div class="list-item-title">Resync Biometrics</div><span class="list-item-sub">Calibrate FaceID / Retina tracking</span></div>
+                    <svg width="24" height="24" fill="var(--accent)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                </div>
+
+                <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--danger-zone); margin: 35px 0 15px 0; border-bottom: 2px dashed rgba(255,0,0,0.2); padding-bottom: 10px;">Danger Zone</h3>
+                
+                <button class="danger-zone-btn magnetic" onclick="triggerHaptic(); playUIBlip();">
+                    <svg width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8z"/></svg>
+                    Terminate All Active Sessions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="auth-modal" onclick="closeAuthModal(event)">
+        <div class="auth-card vibrant-panel" onclick="event.stopPropagation()">
+            
+            <div class="auth-header-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+            <h2 style="text-align:center; font-size:2.4rem; font-weight:900; margin:0 0 8px 0; letter-spacing:-1px;">Access Identity</h2>
+            <p style="text-align:center; color:var(--text-muted); font-size: 1.05rem; margin:0 0 15px 0; font-weight: 600;">Sync to Ascent Network Node</p>
+            
+            <div class="auth-btn-group">
+                <button class="auth-provider-btn magnetic" id="btn-apple" onclick="triggerHaptic(); triggerPop(this); processAuth('apple')">
+                    <div class="loader-spinner" id="loader-apple"></div>
+                    <svg id="icon-apple" viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.05 2.53.68 3.19.68.68 0 2.05-.75 3.58-.6 1.48.06 2.76.62 3.54 1.63-3.1 1.7-2.6 5.66.45 6.84-.73 1.83-1.63 3.53-2.76 4.42zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg> Continue with Apple
+                </button>
+                <button class="auth-provider-btn magnetic" id="btn-google" onclick="triggerHaptic(); triggerPop(this); processAuth('google')">
+                    <div class="loader-spinner" id="loader-google"></div>
+                    <svg id="icon-google" viewBox="0 0 24 24"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.2 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg> Continue with Google
+                </button>
+                <button class="auth-provider-btn magnetic" id="btn-email" onclick="triggerHaptic(); triggerPop(this); processAuth('email')">
+                    <div class="loader-spinner" id="loader-email"></div>
+                    <svg id="icon-email" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Continue with Email
+                </button>
+            </div>
+            
+            <button style="margin-top: 25px; padding: 15px; background: transparent; border: none; color: var(--text-muted); font-family: 'Outfit'; font-size: 1rem; cursor: pointer; text-decoration: underline; font-weight: 700;" onclick="triggerHaptic(); closeAuthModal(event)">Cancel</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="app-modal" onclick="closeModal(event)">
+        <div class="bottom-sheet vibrant-panel" onclick="event.stopPropagation()">
+            <div class="sheet-handle" onclick="closeModal()"></div>
+            <div class="sheet-header">
+                <div class="sheet-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/></svg></div>
+                <div><h2 class="sheet-title" id="sheet-title">Application</h2><div class="sheet-sub">Ascent Verified Node</div></div>
+            </div>
+            <p style="color: var(--text-main); line-height: 1.6; font-size: 1.1rem; margin-bottom: 40px; font-weight: 600;">Prepare network deployment. System will verify hardware integrity before module initialization.</p>
+            <button class="sheet-btn magnetic" onclick="triggerHaptic(); triggerPop(this); playUIBlip(); this.innerHTML='DEPLOYING...'">INITIATE</button>
+        </div>
+    </div>
+
+    <script>
+        let isLoggedIn = localStorage.getItem('aan_logged_in') === 'true';
+        let audioCtx, audioUnlocked = false;
+        let isFirstLoad = !sessionStorage.getItem('aan_session_active');
+
+        function triggerHaptic() {
+            if (navigator.vibrate) { navigator.vibrate(15); }
+        }
+
+        function initAudio() { 
+            if(!audioUnlocked) { 
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)(); 
+                    if(audioCtx.state === 'suspended') { audioCtx.resume(); }
+                    audioUnlocked = true; 
+                } catch(e) { console.warn("Audio Context initialization failed", e); }
+            } 
+        }
+        document.body.addEventListener('touchstart', initAudio, { once: true });
+        document.body.addEventListener('click', initAudio, { once: true });
+
+        function playUIBlip() { 
+            if (!audioCtx || audioCtx.state === 'suspended') return; 
+            try {
+                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); 
+                osc.type = 'sine'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); 
+                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.05); 
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1); 
+                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.1); 
+            } catch(e) {}
+        }
+
+        function triggerPop(element) { 
+            element.classList.remove('animate-pop'); 
+            void element.offsetWidth; // trigger reflow
+            element.classList.add('animate-pop'); 
+        }
+
+        function createRipple(event) { 
+            const el = event.currentTarget; triggerPop(el); triggerHaptic();
+            const circle = document.createElement("span"); const diameter = Math.max(el.clientWidth, el.clientHeight); 
+            const radius = diameter / 2; const rect = el.getBoundingClientRect(); 
+            circle.style.width = circle.style.height = `${diameter}px`; 
+            circle.style.left = `${event.clientX - rect.left - radius}px`; 
+            circle.style.top = `${event.clientY - rect.top - radius}px`; 
+            circle.classList.add("ripple-span"); 
+            
+            // Clean up old ripple cleanly without breaking animation
+            circle.addEventListener('animationend', () => { circle.remove(); });
+            
+            let container = el.querySelector('.card-ripple-container') || el; 
+            container.appendChild(circle); playUIBlip(); 
+        }
+
+        document.addEventListener('click', function(e) { 
+            for(let i=0; i<5; i++) { 
+                const spark = document.createElement('div'); spark.classList.add('sparkle'); document.body.appendChild(spark); 
+                spark.style.left = e.clientX + 'px'; spark.style.top = e.clientY + 'px'; 
+                spark.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                const angle = Math.random() * Math.PI * 2; const distance = Math.random() * 30 + 15; 
+                spark.style.setProperty('--tx', Math.cos(angle) * distance + 'px'); spark.style.setProperty('--ty', Math.sin(angle) * distance + 'px'); 
+                
+                // Cleanup automatically
+                spark.addEventListener('animationend', () => spark.remove());
+            } 
+        });
+
+        const canvas = document.getElementById('ambient-canvas'); const ctx = canvas.getContext('2d'); let particlesArray = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initParticles(); }
+        window.addEventListener('resize', resizeCanvas);
+        class Particle { 
+            constructor() { 
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; 
+                this.size = Math.random() * 4 + 1; this.speedY = Math.random() * 1.5 + 0.5; 
+                this.hue = Math.random() * 360; 
+                this.shape = Math.random() > 0.5 ? 'circle' : 'square';
+            } 
+            update() { this.y -= this.speedY; if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; } } 
+            draw() { 
+                ctx.fillStyle = `hsla(${this.hue}, 100%, 60%, 0.4)`; 
+                ctx.beginPath(); 
+                if(this.shape === 'circle') { ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); } 
+                else { ctx.rect(this.x, this.y, this.size * 2, this.size * 2); }
+                ctx.fill(); 
+            } 
+        }
+        function initParticles() { particlesArray = []; for(let i=0; i<40; i++) { particlesArray.push(new Particle()); } }
+        function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); for(let i=0; i<particlesArray.length; i++) { particlesArray[i].update(); particlesArray[i].draw(); } requestAnimationFrame(animateParticles); }
+        resizeCanvas(); animateParticles();
+
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            let currentScroll = window.pageYOffset || document.documentElement.scrollTop; let header = document.getElementById('main-header');
+            if (currentScroll > lastScrollTop && currentScroll > 80) { header.classList.add('nav-hidden'); } else { header.classList.remove('nav-hidden'); }
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        }, { passive: true });
+
+        function toggleMenu() { playUIBlip(); const btn = document.getElementById('header-hamburger'); btn.classList.toggle('active'); document.getElementById('side-menu').classList.toggle('active'); document.getElementById('side-menu-overlay').classList.toggle('active'); }
+        function toggleAccordion(id, headerEl) { playUIBlip(); triggerHaptic(); const subList = document.getElementById(id); subList.classList.toggle('open'); headerEl.classList.toggle('open'); if(subList.classList.contains('open')) { headerEl.classList.add('active'); } else { headerEl.classList.remove('active'); } }
+        function openAIModal() { playUIBlip(); document.getElementById('ai-modal').classList.add('active'); document.body.classList.add('modal-open'); }
+        function closeAIModal(event) { if (event && event.target !== document.getElementById('ai-modal') && !event.target.classList.contains('sheet-btn')) return; playUIBlip(); document.getElementById('ai-modal').classList.remove('active'); document.body.classList.remove('modal-open'); }
+
+        function openEditProfile() { playUIBlip(); document.getElementById('edit-profile-modal').classList.add('active'); document.body.classList.add('modal-open'); }
+        function closeEditProfile(event) { if (event && event.target !== document.getElementById('edit-profile-modal') && event.target.tagName !== 'BUTTON') return; playUIBlip(); document.getElementById('edit-profile-modal').classList.remove('active'); document.body.classList.remove('modal-open'); }
+        function saveProfile(btn) {
+            triggerHaptic(); playUIBlip();
+            btn.innerHTML = '<div class="loader-spinner" style="display:inline-block; border-color:#fff; border-top-color:transparent; width:16px; height:16px;"></div>';
+            setTimeout(() => {
+                btn.innerHTML = 'SAVED';
+                setTimeout(() => { btn.innerHTML = 'SAVE'; closeEditProfile(); }, 1000);
+            }, 1500);
+        }
+
+        function initiateAuthFlow() { 
+            playUIBlip(); const authTitle = document.getElementById('auth-action-title'); const authSub = document.getElementById('auth-action-sub'); 
+            if(authTitle) authTitle.innerHTML = '<div class="loader-spinner" style="display:inline-block; margin-right:10px; width:16px; height:16px; border-width:2px;"></div> Verifying...'; if(authSub) authSub.innerHTML = 'Establishing Secure Link'; 
+            setTimeout(() => { document.getElementById('auth-modal').classList.add('active'); document.body.classList.add('modal-open'); if(authTitle) authTitle.innerHTML = 'Authenticate'; if(authSub) authSub.innerHTML = 'Sync to Ascent Network'; }, 1200); 
+        }
+        function closeAuthModal(event) { if (event && event.target !== document.getElementById('auth-modal') && event.target.tagName !== 'BUTTON') return; playUIBlip(); document.getElementById('auth-modal').classList.remove('active'); document.body.classList.remove('modal-open'); }
+        function processAuth(method) { playUIBlip(); const btn = document.getElementById('btn-' + method); const icon = document.getElementById('icon-' + method); const loader = document.getElementById('loader-' + method); icon.style.display = 'none'; loader.style.display = 'inline-block'; setTimeout(() => { isLoggedIn = true; localStorage.setItem('aan_logged_in', 'true'); closeAuthModal(); setTimeout(() => { icon.style.display = 'inline-block'; loader.style.display = 'none'; }, 500); loadPage('Profile', 'bottom'); }, 1800); }
+        function openModal(title) { playUIBlip(); document.getElementById('sheet-title').innerText = title; document.getElementById('app-modal').classList.add('active'); document.body.classList.add('modal-open'); }
+        function closeModal(event) { if (event && event.target !== document.getElementById('app-modal')) return; playUIBlip(); document.getElementById('app-modal').classList.remove('active'); document.body.classList.remove('modal-open'); const btn = document.querySelector('.sheet-btn'); setTimeout(() => { btn.innerHTML = 'INITIATE'; }, 400); }
+
+        function apply3DTilt() { 
+            const cards = document.querySelectorAll('.card, .adv-theme-card'); 
+            cards.forEach(card => { 
+                card.addEventListener('mousemove', (e) => { 
+                    requestAnimationFrame(() => {
+                        const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const centerX = rect.width / 2; const centerY = rect.height / 2; const rotateX = ((y - centerY) / centerY) * -12; const rotateY = ((x - centerX) / centerX) * 12; card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`; 
+                    });
+                }); 
+                card.addEventListener('mouseleave', () => { card.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`; }); 
+            }); 
+        }
+
+        function triggerStaggeredLoad() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('card-enter');
+                }, index * 80); 
+            });
+        }
+        
+        function setTheme(themeName, btn) { document.body.setAttribute('data-theme', themeName); localStorage.setItem('aan_theme', themeName); document.querySelectorAll('.adv-theme-card').forEach(b => b.classList.remove('active')); if(btn) btn.classList.add('active'); }
+        function toggleSwitch(element) { triggerPop(element); triggerHaptic(); element.classList.toggle('active'); playUIBlip(); }
+        function toggleLoginState() { isLoggedIn = !isLoggedIn; localStorage.setItem('aan_logged_in', isLoggedIn); loadPage('Profile', 'bottom'); }
+        
+        function startTyping(txt) { 
+            const el = document.getElementById('typing-text'); if(!el) return; 
+            el.innerHTML = ''; const text = txt || "> SYSTEM OPTIMAL"; let i = 0; 
+            const type = () => { if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(type, 50); } }; 
+            type(); 
+        }
+
+        function updateNavHighlights(pageName) { document.querySelectorAll('.b-nav-item, .side-menu-item, .menu-sub-item').forEach(el => { el.classList.remove('active'); if (el.dataset.page === pageName) { el.classList.add('active'); } }); }
+
+        function startLiveClock() {
+            const clockEl = document.getElementById('live-clock-time');
+            if(!clockEl) return;
+            setInterval(() => {
+                const now = new Date();
+                clockEl.innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }, 1000);
+        }
+
+        function setupLiveSearch() {
+            const searchInput = document.getElementById('main-search-input');
+            if(!searchInput) return;
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const items = document.querySelectorAll('#searchable-grid .card');
+                items.forEach(item => {
+                    const text = item.querySelector('.card-title').innerText.toLowerCase();
+                    if(text.includes(query)) {
+                        item.style.display = 'flex';
+                        setTimeout(() => item.classList.add('card-enter'), 10);
+                    } else {
+                        item.style.display = 'none';
+                        item.classList.remove('card-enter');
+                    }
+                });
+            });
+        }
+
+        // ==========================================================================
+        // DYNAMIC PAGE LOADER & ROUTING
+        // ==========================================================================
+        function loadPage(pageName, navType, event) {
+            if(event && event.currentTarget.classList.contains('active') && navType !== 'none') return;
+            if(event) { createRipple(event); }
+
+            localStorage.setItem('aan_last_page', pageName);
+            updateNavHighlights(pageName);
+
+            const headerHam = document.getElementById('header-hamburger'); const headerActions = document.getElementById('header-actions-box'); const mainHeader = document.getElementById('main-header');
+            if(pageName === 'Profile' || pageName === 'About' || pageName === 'Themes' || pageName === 'Search') { headerHam.style.display = 'none'; headerActions.style.display = 'none'; mainHeader.classList.add('compact-mode'); } 
+            else { headerHam.style.display = 'flex'; headerActions.style.display = 'flex'; mainHeader.classList.remove('compact-mode'); headerHam.classList.remove('active'); }
+
+            const main = document.getElementById('main-content'); main.classList.remove('page-enter'); void main.offsetWidth; main.classList.add('page-enter');
+            const date = new Date(); const dateString = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const timeString = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            if (pageName === 'Discover') {
+                main.innerHTML = `
+                    <div class="hero-section">
+                        <div class="hero-logo-box"><svg width="55" height="55" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="22" fill="none" stroke-width="6" /><path d="M 50 25 L 25 70 L 40 70 L 50 50 L 60 70 L 75 70 Z" fill="none" stroke-width="6" stroke-linejoin="round" /><line x1="35" y1="55" x2="65" y2="55" stroke-width="6" stroke-linecap="round" /></svg></div>
+                        <h1 class="hero-title">${pageName}</h1>
+                        <div class="hero-sub" id="typing-text-container"><span id="typing-text"></span><span style="display:inline-block; width:8px; height:15px; background:var(--accent); animation: blinkGod 1s infinite; margin-left:4px; border-radius:1px;"></span></div>
+                    </div>
+                    <div class="list-group vibrant-panel" style="padding:20px 25px; display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+                        <div style="font-weight:900; font-size: 1.1rem;">Network Status</div>
+                        <div style="font-family:'JetBrains Mono'; font-size:0.9rem; font-weight: 700; color:var(--text-main); display:flex; align-items:center; gap:10px;">
+                            <div style="width:12px; height:12px; background:#34c759; border-radius:50%; box-shadow:0 0 15px #34c759; animation:blinkGod 1.5s infinite;"></div>LIVE • <span id="live-clock-time">${timeString}</span>
+                        </div>
+                    </div>`; 
+                
+                startLiveClock();
+                const typingDelay = isFirstLoad ? 4200 : 100;
+                setTimeout(() => startTyping("> SYSTEM OPTIMAL"), typingDelay);
+            }
+            else if (['Apps', 'Games', 'Action', 'Strategy', 'RPG'].includes(pageName)) {
+                main.innerHTML = `<div style="text-align: center; padding-top: 80px;"><h2 style="font-size: 4rem; font-weight: 900; margin-bottom:15px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${pageName}</h2><p style="color: var(--text-muted); font-size: 1.2rem; font-weight: 700;">Section clean. Awaiting colorful integration.</p></div>`;
+            }
+            else if (pageName === 'About') {
+                main.innerHTML = `
+                    <div style="text-align: center; padding-top: 40px; display:flex; flex-direction:column; align-items:center;">
+                        <div class="vibrant-panel" style="width:150px; height:150px; border-radius:45px; display:flex; justify-content:center; align-items:center; margin-bottom:35px; animation: floatUI 6s infinite alternate ease-in-out; border-width: 4px;">
+                            <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="z-index:1;"><rect x="10" y="10" width="80" height="80" rx="22" fill="none" stroke="var(--accent)" stroke-width="5" /><path d="M 50 25 L 25 70 L 40 70 L 50 50 L 60 70 L 75 70 Z" fill="none" stroke="var(--text-main)" stroke-width="5" stroke-linejoin="round" /><line x1="35" y1="55" x2="65" y2="55" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" /></svg>
+                        </div>
+                        <h2 style="font-size: 3.2rem; margin:0 0 5px 0; font-weight:900; letter-spacing:-1px;">Ascent Network</h2>
+                        <h3 style="font-size: 1.2rem; color: var(--accent); margin:0 0 25px 0; font-family:'JetBrains Mono'; letter-spacing: 2px; font-weight: 800;">CREATED BY MUHAMMAD SAAD</h3>
+                        <div class="vibrant-panel" style="padding: 30px; text-align: left; margin-bottom: 30px; border-radius: var(--radius-box);">
+                            <p style="color: var(--text-main); font-size: 1.15rem; line-height: 1.8; margin-bottom:15px; font-weight: 700;">"Coding is not just logic; it is the art of breathing life into pixels."</p>
+                            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; font-weight: 500;">Ascent Network is the ultimate God-Tier ecosystem, architected and coded entirely by <strong>Muhammad Saad</strong>. This platform represents the pinnacle of Vibrant Solid UI, seamless fluid animations, and absolute UI perfection.</p>
+                        </div>
+                        <div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; color: var(--text-main); font-size: 1.1rem; letter-spacing:5px; font-weight:900;">VERSION 5.8.0</div>
+                    </div>`;
+            }
+            else if (pageName === 'Search') {
+                main.innerHTML = `
+                    <div class="bottom-search-bar pure-glass" style="margin-top: 10px; margin-bottom: 35px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <input type="text" id="main-search-input" class="search-page-input" placeholder="Games, Apps, Categories...">
+                    </div>
+                    
+                    <h2 class="section-title">Network Index</h2>
+                    <div class="grid-container" id="searchable-grid" style="margin-bottom: 40px;">
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Action')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/></svg></div> <span class="card-title">Action</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Entertainment')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 7 18.5 7 20 7.67 20 8.5 19.33 11 18.5 11z"/></svg></div> <span class="card-title">Entertainment</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Strategy')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div> <span class="card-title">Strategy</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('RPG')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div> <span class="card-title">RPG</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Arcade')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 7 18.5 7 20 7.67 20 8.5 19.33 11 18.5 11z"/></svg></div> <span class="card-title">Arcade</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Sports')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg></div> <span class="card-title">Sports</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Finance')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div> <span class="card-title">Finance</span> </div>
+                        <div class="card vibrant-panel" onclick="createRipple(event); openModal('Health')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div> <span class="card-title">Health</span> </div>
+                    </div>`; 
+                setTimeout(() => { apply3DTilt(); triggerStaggeredLoad(); setupLiveSearch(); }, 50);
+            }
+            else if (pageName === 'Categories') {
+                main.innerHTML = `
+                    <div style="margin-top: 20px;">
+                        <h2 class="section-title">All Categories</h2>
+                        <div class="grid-container">
+                            <div class="card vibrant-panel" onclick="createRipple(event); openModal('Action')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/></svg></div> <span class="card-title">Action</span> </div>
+                            <div class="card vibrant-panel" onclick="createRipple(event); openModal('Strategy')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div> <span class="card-title">Strategy</span> </div>
+                            <div class="card vibrant-panel" onclick="createRipple(event); openModal('Puzzle')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg></div> <span class="card-title">Puzzle</span> </div>
+                            <div class="card vibrant-panel" onclick="createRipple(event); openModal('RPG')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div> <span class="card-title">RPG</span> </div>
+                            <div class="card vibrant-panel" onclick="createRipple(event); openModal('Arcade')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 7 18.5 7 20 7.67 20 8.5 19.33 11 18.5 11z"/></svg></div> <span class="card-title">Arcade</span> </div>
+                            <div class="card vibrant-panel" onclick="createRipple(event); openModal('Creative')"> <div class="card-ripple-container"></div> <div class="card-icon-wrapper"><svg class="card-icon" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></div> <span class="card-title">Creative</span> </div>
+                        </div>
+                    </div>`; 
+                setTimeout(() => { apply3DTilt(); triggerStaggeredLoad(); }, 50);
+            }
+            else if (pageName === 'Profile') {
+                const isGuest = !isLoggedIn;
+                main.innerHTML = `
+                    <h2 class="section-title">Identity Node</h2>
+                    ${isGuest ? `
+                    <div class="card vibrant-panel" style="padding: 40px 25px; flex-direction: row; text-align: left; border-radius: var(--radius-box);" onclick="createRipple(event); initiateAuthFlow()">
+                        <div class="card-ripple-container"></div>
+                        <div style="width: 80px; height: 80px; border-radius: 50%; border: 3px dashed var(--accent); display:flex; justify-content:center; align-items:center;">
+                            <svg width="35" height="35" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        </div>
+                        <div>
+                            <h3 id="auth-action-title" style="margin:0 0 5px 0; font-size:1.6rem; z-index:1; display:flex; align-items:center;">Authenticate</h3>
+                            <span id="auth-action-sub" style="color:var(--text-muted); font-size:1rem; z-index:1; font-weight:700;">Sync to Ascent Network</span>
+                        </div>
+                    </div>` : `
+                    <div class="card vibrant-panel" style="padding: 40px 25px; flex-direction: row; text-align: left; border-radius: var(--radius-box);">
+                        <div class="card-ripple-container"></div>
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--gradient-primary); display:flex; justify-content:center; align-items:center; color:#ffffff; font-size: 2.2rem; font-weight:900; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                            MS
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="margin:0 0 5px 0; font-size:1.6rem; z-index:1;">Muhammad Saad</h3>
+                            <span style="color:var(--accent); font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:800; z-index:1; letter-spacing: 1px;">LEAD ARCHITECT</span>
+                        </div>
+                        
+                        <button onclick="openEditProfile()" class="magnetic" style="background: rgba(150,150,150,0.1); border: 2px solid var(--accent); color: var(--text-main); padding: 12px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: all 0.3s var(--anim-spring);">
+                            <svg width="22" height="22" fill="var(--text-main)"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        </button>
+                    </div>`}
+
+                    <h2 class="section-title" style="margin-top:40px;">Account & Billing</h2>
+                    <div class="list-group vibrant-panel">
+                        <div class="list-item" onclick="createRipple(event)"><div class="card-ripple-container"></div><div style="z-index:1;"><div class="list-item-title">Payment Methods</div><span class="list-item-sub">Manage linked cards & wallets</span></div><span class="list-arrow">›</span></div>
+                        <div class="list-item" onclick="createRipple(event)"><div class="card-ripple-container"></div><div style="z-index:1;"><div class="list-item-title">Subscriptions</div><span class="list-item-sub">Manage active network passes</span></div><span class="list-arrow">›</span></div>
+                    </div>
+
+                    <h2 class="section-title" style="margin-top:40px;">Advanced Security</h2>
+                    <div class="list-group vibrant-panel">
+                        <div class="list-item" onclick="createRipple(event); toggleSwitch(this.querySelector('.toggle'))"><div class="card-ripple-container"></div><div style="z-index:1;"><div class="list-item-title">Biometric Lock</div><span class="list-item-sub">Require FaceID / TouchID for app launches</span></div><div class="toggle"><div class="toggle-knob"></div></div></div>
+                        <div class="list-item" onclick="createRipple(event); toggleSwitch(this.querySelector('.toggle'))"><div class="card-ripple-container"></div><div style="z-index:1;"><div class="list-item-title">Two-Factor Auth (2FA)</div><span class="list-item-sub">Extra layer of network security</span></div><div class="toggle active"><div class="toggle-knob"></div></div></div>
+                        <div class="list-item" onclick="createRipple(event); toggleSwitch(this.querySelector('.toggle'))"><div class="card-ripple-container"></div><div style="z-index:1;"><div class="list-item-title">Kid Safe Mode</div><span class="list-item-sub">Restrict 12+ content and purchases</span></div><div class="toggle"><div class="toggle-knob"></div></div></div>
+                    </div>
+
+                    <h2 class="section-title" style="margin-top:40px;">System Preferences</h2>
+                    <div class="list-group vibrant-panel">
+                        <div class="list-item" onclick="createRipple(event); loadPage('Themes', 'none', event)"><div class="card-ripple-container"></div><div style="z-index:1;"><div class="list-item-title">Visual Interface</div><span class="list-item-sub">Access 6 God-Tier Themes</span></div><span class="list-arrow">›</span></div>
+                    </div>`;
+                setTimeout(() => triggerStaggeredLoad(), 50);
+            }
+            else if (pageName === 'Themes') {
+                main.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px; cursor: pointer;" onclick="createRipple(event); loadPage('Profile', 'bottom', event)">
+                        <span style="color: var(--accent); font-weight: 900; font-size: 2rem; transform: rotate(180deg); display: inline-block;">›</span>
+                        <h2 class="section-title" style="margin: 0;">Select Network Interface</h2>
+                    </div>
+
+                    <h3 style="font-size: 1.2rem; color: var(--text-muted); margin-bottom:15px; font-weight: 800; letter-spacing: 1px;">ULTIMATE COLORFUL 3</h3>
+                    <div class="theme-slider-wrapper">
+                        
+                        <div class="adv-theme-card vibrant-panel active" onclick="createRipple(event); setTheme('aurora-burst', this)">
+                            <div class="theme-preview-box preview-aurora"></div>
+                            <div class="theme-info-box"><h3>Aurora Burst</h3><p>Light & Explosive</p></div>
+                        </div>
+
+                        <div class="adv-theme-card vibrant-panel" onclick="createRipple(event); setTheme('midnight-neon', this)">
+                            <div class="theme-preview-box preview-midnight"></div>
+                            <div class="theme-info-box"><h3>Midnight Neon</h3><p>Dark with pure neon</p></div>
+                        </div>
+
+                        <div class="adv-theme-card vibrant-panel" onclick="createRipple(event); setTheme('candy-pop', this)">
+                            <div class="theme-preview-box preview-candy"><div class="preview-candy-extra"></div></div>
+                            <div class="theme-info-box"><h3>Candy Pop</h3><p>Playful Solid Blocks</p></div>
+                        </div>
+
+                    </div>
+                    
+                    <h3 style="font-size: 1.2rem; color: var(--text-muted); margin-bottom:15px; margin-top:20px; font-weight: 800; letter-spacing: 1px;">CLASSIC & SIMPLE</h3>
+                    <div class="theme-slider-wrapper">
+                        
+                        <div class="adv-theme-card vibrant-panel" onclick="createRipple(event); setTheme('pure-ivory', this)">
+                            <div class="theme-preview-box preview-ivory"></div>
+                            <div class="theme-info-box"><h3>Pure Ivory</h3><p>Classic Clean Light</p></div>
+                        </div>
+
+                        <div class="adv-theme-card vibrant-panel" onclick="createRipple(event); setTheme('obsidian-black', this)">
+                            <div class="theme-preview-box preview-obsidian"></div>
+                            <div class="theme-info-box"><h3>Obsidian Black</h3><p>Deep Battery Saver</p></div>
+                        </div>
+
+                        <div class="adv-theme-card vibrant-panel" onclick="createRipple(event); setTheme('ocean-slate', this)">
+                            <div class="theme-preview-box preview-ocean"></div>
+                            <div class="theme-info-box"><h3>Ocean Slate</h3><p>Corporate Navy Blue</p></div>
+                        </div>
+
+                    </div>`; setTimeout(apply3DTilt, 50);
+            }
+        }
+
+        // ==========================================================================
+        // SYSTEM INITIALIZATION
+        // ==========================================================================
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('aan_theme') || 'aurora-burst'; 
+            document.body.setAttribute('data-theme', savedTheme); 
+            
+            const savedPage = localStorage.getItem('aan_last_page') || 'Discover';
+            const splash = document.getElementById('splash-screen');
+            const appWrapper = document.getElementById('app-wrapper');
+
+            if (!isFirstLoad) {
+                if(splash) splash.style.display = 'none';
+                appWrapper.style.opacity = '1'; 
+                loadPage(savedPage, 'none');
+            } else {
+                appWrapper.style.opacity = '0'; 
+                if(splash) {
+                    splash.style.display = 'flex';
+                    void splash.offsetWidth; 
+                }
+                sessionStorage.setItem('aan_session_active', 'true');
+                
+                setTimeout(() => { appWrapper.classList.add('app-reveal-sequence'); }, 3800);
+                setTimeout(() => { if(splash) splash.remove(); }, 5000); 
+                loadPage(savedPage, 'none');
+            }
+        };
+
+        // ==========================================================================
+        // [ASCENT NETWORK] ULTRA PRO MAX V5 GOD-TIER JS INJECTIONS
+        // ==========================================================================
+        
+        // 1. Hardware Accelerated Custom Cursor Tracking
+        const cursor = document.createElement('div'); cursor.className = 'ultra-cursor'; document.body.appendChild(cursor);
+        const cursorDot = document.createElement('div'); cursorDot.className = 'ultra-cursor-dot'; document.body.appendChild(cursorDot);
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+        let isMagneticRunning = false;
+
+        document.addEventListener('mousemove', (e) => { 
+            mouseX = e.clientX; mouseY = e.clientY; 
+            cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px'; 
+            
+            // Throttle Magnetic Engine & 3D Lighting for FPS Boost
+            if(!isMagneticRunning) {
+                requestAnimationFrame(() => {
+                    // Magnetic Class Utility
+                    document.querySelectorAll('.magnetic').forEach(btn => {
+                        const rect = btn.getBoundingClientRect();
+                        const btnCenterX = rect.left + rect.width / 2;
+                        const btnCenterY = rect.top + rect.height / 2;
+                        const dist = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+                        if(dist < 60) {
+                            const x = (mouseX - btnCenterX) * 0.3;
+                            const y = (mouseY - btnCenterY) * 0.3;
+                            btn.style.transform = `translate(${x}px, ${y}px)`;
+                        } else {
+                            btn.style.transform = 'translate(0px, 0px)';
+                        }
+                    });
+                    
+                    // Card Light Tracking
+                    document.querySelectorAll('.card').forEach(card => {
+                        const rect = card.getBoundingClientRect();
+                        const x = mouseX - rect.left - rect.width / 2;
+                        const y = mouseY - rect.top - rect.height / 2;
+                        card.style.setProperty('--mx', (x * 0.5) + 'px');
+                        card.style.setProperty('--my', (y * 0.5) + 'px');
+                    });
+                    
+                    isMagneticRunning = false;
+                });
+                isMagneticRunning = true;
+            }
+        });
+        
+        function animateCursor() { cursorX += (mouseX - cursorX) * 0.2; cursorY += (mouseY - cursorY) * 0.2; cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px'; requestAnimationFrame(animateCursor); }
+        animateCursor();
+
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('button, a, .card, .list-item, .b-nav-item, .side-menu-item, .adv-theme-card, .menu-sub-item, .menu-accordion-header')) {
+                cursor.style.width = '60px'; cursor.style.height = '60px'; cursor.style.background = 'var(--text-main)'; cursor.style.opacity = '0.1'; cursor.style.borderColor = 'transparent';
+            }
+        });
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest('button, a, .card, .list-item, .b-nav-item, .side-menu-item, .adv-theme-card, .menu-sub-item, .menu-accordion-header')) {
+                cursor.style.width = '30px'; cursor.style.height = '30px'; cursor.style.background = 'transparent'; cursor.style.opacity = '1'; cursor.style.borderColor = 'var(--accent)';
+            }
+        });
+
+        // 3. Biometric Scanner DOM Injection
+        function injectBiometrics() {
+            const authIcons = document.querySelectorAll('.auth-header-icon');
+            authIcons.forEach(icon => {
+                if(!icon.querySelector('.scan-laser')) {
+                    const laser = document.createElement('div'); laser.className = 'scan-laser'; icon.appendChild(laser);
+                }
+            });
+        }
+        
+        injectBiometrics();
+        const domObserver = new MutationObserver((mutations) => { mutations.forEach(m => { if(m.addedNodes.length) injectBiometrics(); }); });
+        domObserver.observe(document.body, { childList: true, subtree: true });
+
+    </script>
+</body>
+</html>
